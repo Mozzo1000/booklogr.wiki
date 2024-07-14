@@ -14,10 +14,10 @@ A few steps need to be taken before starting development on the front- and backe
 The backend consists of three parts, the API which is a Python Flask server, an accompanying database running PostgreSQL and an authentication service using [Auth Server](https://github.com/Mozzo1000/auth-server).
 
 ##### Setup environment variables
-Copy `.env.example` file and name it `.env`in the root folder. You do not need to change anything unless you want to or run into problems. See [ENV variables](ENV variables.md) for more information.
+Copy `.env.example` file and name it `.env`in the root folder. You do not need to change anything unless you want to or run into problems. See [ENV variables](https://github.com/Mozzo1000/booklogr/wiki/ENV-variables) for more information.
 
 #### API
-First, make sure you have [poetry]() installed. If you do not have `poetry` installed run, `python -m pip install poetry`.
+First, make sure you have [poetry](https://python-poetry.org/) installed. If you do not have `poetry` installed run, `python -m pip install poetry`.
 
 From the `api` folder, install all dependencies by running,
 ```
@@ -31,7 +31,7 @@ poetry run flask run
 ```
 
 #### Database & authentication
-From the root folder run the following to retrieve the lastest docker images and setup the PostgreSQL database and authentication server:
+From the root folder run the following to retrieve the latest docker images and setup the PostgreSQL database and authentication server:
  ```
  docker compose up
  ```
