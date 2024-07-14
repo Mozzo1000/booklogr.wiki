@@ -1,0 +1,35 @@
+# ENV variables
+`booklogr` uses environment variables to customize and set important variables across the app and between services. The variables and how they work are described below.
+
+> ⚠️ The environment variables need to be changed in order to deploy `booklogr` to production.
+
+## .env file
+| Variable   | Options   | Default   | Description   |
+|------------|-----------|-----------|---------------|
+|FLASK_APP   |Text       |api.app    |Sets the directory where the Flask entrypoint is located. This generally should not be changed. |
+|FLASK_DEBUG |0 or 1     |1          |Sets debug to true. **Remove this when deploying in production!**       |
+|DATABASE_URL|[SQLAlchemy Database URL](https://docs.sqlalchemy.org/en/20/core/engines.html)|postgresql://admin:password@localhost/booklogr |Used by the API server and points to where the database is hosted. This needs to correspond to `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` env variables. |
+|AUTH_SECRET_KEY   |Text       |this-really-needs-to-be-changed |The secret key for authentication server. Used by both the authentication and API servers. **Change this to something completely random when deploying to production**|
+|AUTH_ALLOW_REGISTRATION |True or False |True       |Allows non-authenticated users to sign up for an account. Set to `False` to not allow sign ups. |
+|AUTH_REQUIRE_VERIFICATION |True or False     |True       |When registration is allowed, also require the user to verify their email adress. Set to `False` to not require verification. |
+|GOOGLE_CLIENT_ID |Text     |xxx.apps.googleusercontent.com |Change this to your own Google Client ID if you want to allow authentication with Google |
+|GOOGLE_CLIENT_SECRET |Text     |xxx       |Change this to your own Google Client Secret if you want to allow authentication with Google |
+|POSTGRES_USER |Text     |admin       |The user to authenticate against the database with |
+|POSTGRES_PASSWORD |Text     |password       |The password for the user to authenticate against the database with  |
+|POSTGRES_DB |Text     |booklogr       |The name of the database |
+
+## Environment variables in docker-compose.yml
+The project comes with a preconfigured `docker-compose.yml` file to allow for quciker deployment both for production and development. There are some environment variables  inside the `docker-compose.yml` that does not exist in the `.env` file. These belong to the [Auth Server](https://github.com/Mozzo1000/auth-server) services.
+
+### Service: auth-db
+| Variable   | Options   | Default   | Description   |
+|------------|-----------|-----------|---------------|
+|POSTGRES_USER |Text     |admin       |The user to authenticate against the database with |
+|POSTGRES_PASSWORD |Text     |password       |The password for the user to authenticate against the database with  |
+|POSTGRES_DB |Text     |auth-server       |The name of the database |
+> ⚠️ These variables **SHOULD NOT** be the same as the once specified in the `.env` file. 
+
+### Service: auth-api
+| Variable   | Options   | Default   | Description   |
+|------------|-----------|-----------|---------------|
+|DATABASE_URL|[SQLAlchemy Database URL](https://docs.sqlalchemy.org/en/20/core/engines.html)|postgresql://admin:password@auth-db/auth-server |Used by the authentication server and points to where the database is hosted. This needs to correspond to `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` env variables used for the `auth-db` service. |
