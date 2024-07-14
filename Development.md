@@ -1,4 +1,3 @@
-# Development
 This document is intended to get you started developing and contributing to `booklogr` as quick as possible.
 
 ## Prerequisites
