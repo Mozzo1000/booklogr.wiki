@@ -47,6 +47,9 @@ From the `web` folder run the following to install:
 ```
 npm install
 ```
+#### Setup environment variables
+Copy `.env.example` file and name it `.env`in the `web` folder. You do not need to change anything unless you want to or run into problems. See [ENV variables](https://github.com/Mozzo1000/booklogr/wiki/ENV-variables) for more information.
+
 #### Start the frontend server
 From the `web` folder run the following to start the development frontend server:
 ```
