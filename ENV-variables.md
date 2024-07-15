@@ -2,7 +2,7 @@
 
 > ⚠️ The environment variables need to be changed in order to deploy `booklogr` to production.
 
-## .env file
+# .env file
 | Variable   | Options   | Default   | Description   |
 |------------|-----------|-----------|---------------|
 |FLASK_APP   |Text       |api.app    |Sets the directory where the Flask entrypoint is located. This generally should not be changed. |
@@ -17,10 +17,10 @@
 |POSTGRES_PASSWORD |Text     |password       |The password for the user to authenticate against the database with  |
 |POSTGRES_DB |Text     |booklogr       |The name of the database |
 
-## Environment variables in docker-compose.yml
+# Environment variables in docker-compose.yml
 The project comes with a preconfigured `docker-compose.yml` file to allow for quciker deployment both for production and development. There are some environment variables  inside the `docker-compose.yml` that does not exist in the `.env` file. These belong to the [Auth Server](https://github.com/Mozzo1000/auth-server) services.
 
-### Service: auth-db
+## Service: auth-db
 | Variable   | Options   | Default   | Description   |
 |------------|-----------|-----------|---------------|
 |POSTGRES_USER |Text     |admin       |The user to authenticate against the database with |
@@ -28,12 +28,12 @@ The project comes with a preconfigured `docker-compose.yml` file to allow for qu
 |POSTGRES_DB |Text     |auth-server       |The name of the database |
 > ⚠️ These variables **SHOULD NOT** be the same as the once specified in the `.env` file. 
 
-### Service: auth-api
+## Service: auth-api
 | Variable   | Options   | Default   | Description   |
 |------------|-----------|-----------|---------------|
 |DATABASE_URL|[SQLAlchemy Database URL](https://docs.sqlalchemy.org/en/20/core/engines.html)|postgresql://admin:password@auth-db/auth-server |Used by the authentication server and points to where the database is hosted. This needs to correspond to `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` env variables used for the `auth-db` service. |
 
-## .env file for frontend
+# .env file for frontend
 The frontend has it's own `.env` file located in the `web` directory. This is because [Vite](https://vitejs.dev/), the frontend tooling used in this project requires environment variables to be prefixed with `VITE_`. This causes some duplicate environment variables.
 | Variable             | Options   | Default   | Description   |
 |----------------------|-----------|-----------|---------------|
