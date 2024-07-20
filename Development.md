@@ -28,11 +28,12 @@ From the `api` folder run the following to start the development API server:
 ```
 poetry run flask run
 ```
+If you aren't going to develop anything on the API side then you can instead run `docker compose up booklogr-api`. This will spin up an API server on port 5002. 
 
 ### Database & authentication
 From the root folder run the following to retrieve the latest docker images and setup the PostgreSQL database and authentication server:
  ```
- docker compose up
+ docker compose up booklogr-db auth-db auth-api
  ```
 
 Once the services are up and running, run the following to add all necessary tables to the `booklogr` database:
