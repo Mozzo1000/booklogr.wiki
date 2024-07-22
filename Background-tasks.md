@@ -2,7 +2,7 @@
 
 # Background
 Some tasks that we need to run will be too big for the usual API service to handle and as they may take significant time we also cannot allow these types of tasks to hang the API service while it is waiting to finish the task.
-For this we will need to run the task in the background and preferably on a separate service. Main use case right now for these sort of background tasks will be to use as a core for importing data from other similar services to BookLogr.
+For this we will need to run the task in the background and preferably on a separate service. Main use case right now for these sort of background tasks will be to use as a core for importing data from other similar services to BookLogr. As well as exporting your own data from BookLogr into more usable formats, csv and html files.
 
 # Design choices
 * Use the same database as the API service (Postgres).
