@@ -46,8 +46,8 @@ date and time when the task was updated. Updating will be done by the worker.
 the ID of the user who created the task.
 
 ##
-on background task create, insert `type`, `data` and `created_by` into database. Get the returning ID and NOTIFY on the 'integrations_channel' with the ID as the payload.
-workers will LISTEN to the 'integrations_channel'. The worker will then do a quick lookup in the database table with the ID in the NOTIFY payload. 
+on background task create, insert `type`, `data` and `created_by` into database. Get the returning ID and NOTIFY on the 'task_created' with the ID as the payload.
+workers will LISTEN to the 'task_created'. The worker will then do a quick lookup in the database table with the ID in the NOTIFY payload. 
 if the type matches the workers type, the worker will change the `status` to "started", set `worker` to it's own ID and 
 change updated_on to the current datetime stamp.
 
