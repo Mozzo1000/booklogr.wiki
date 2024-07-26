@@ -61,3 +61,20 @@ there is no callback from the worker to the database or to the API. The user wil
 - GET `/v1/tasks/<id>` get task status by ID
 - POST `/v1/tasks/<id>/retry` retry previously failed task
 
+# Export data worker
+A export data worker will be the first POC task worker to be made. 
+It will follow the outlined standard above and create a csv file of all books for the given user. This csv file will then be saved to a location that is shared between the API and worker services. To accomplish this we will use Docker shared volume concept so the same directory is mounted for both services. 
+
+A database table called `csv_export` will have to be created. The worker will once the csv export is completed insert a row into this table. The existence of a row will be an indicator that there is data for the user to download.
+
+## Database table 
+tablename = `csv_export`
+
+| name       | type                          |
+|------------|-------------------------------|
+| id         | integer (primary)             |  
+| filename   | string (NOT NULL)             |   
+| owner_id   | integer (NOT NULL)            |    
+| created_at | datetime (default=servertime) |
+
+A worker shall never be directly exposed to the end user. All communcation should go through the API. This does however require modification to the API for some workers that will be created.
