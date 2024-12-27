@@ -33,7 +33,16 @@ The project comes with a preconfigured `docker-compose.yml` file to allow for qu
 |------------|-----------|-----------|---------------|
 |DATABASE_URL|[SQLAlchemy Database URL](https://docs.sqlalchemy.org/en/20/core/engines.html)|postgresql://admin:password@auth-db/auth-server |Used by the authentication server and points to where the database is hosted. This needs to correspond to `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` env variables used for the `auth-db` service. |
 
-# .env file for frontend
+## Service: booklogr-web
+| Variable             | Options   | Default   | Description   |
+|----------------------|-----------|-----------|---------------|
+|BL_API_ENDPOINT     |URL           |http://localhost:5000/  |URL to the booklogr API service.               |
+|BL_AUTH_ENDPOINT     |URL        |http://localhost:5001      |URL to the `auth-api` service.              |
+|BL_GOOGLE_ID |Text           |XXX.apps.googleusercontent.com           |Change this to your own Google Client ID if you want to allow authentication with Google. Set this to the same as in the `.env` file in the root directory.               |
+|BL_DISABLE_HOMEPAGE |true or false |false           |Removes the homepage and redirects directly to login page or library (if you are already logged in).               |
+
+If building the web from source, the .env file has different naming convention
+## .env file for frontend
 The frontend has it's own `.env` file located in the `web` directory. This is because [Vite](https://vitejs.dev/), the frontend tooling used in this project requires environment variables to be prefixed with `VITE_`. This causes some duplicate environment variables.
 | Variable             | Options   | Default   | Description   |
 |----------------------|-----------|-----------|---------------|
@@ -41,3 +50,4 @@ The frontend has it's own `.env` file located in the `web` directory. This is be
 |VITE_AUTH_API_URL     |URL        |http://localhost:5001      |URL to the `auth-api` service.              |
 |VITE_GOOGLE_CLIENT_ID |Text           |XXX.apps.googleusercontent.com           |Change this to your own Google Client ID if you want to allow authentication with Google. Set this to the same as in the `.env` file in the root directory.               |
 |VITE_DISABLE_HOMEPAGE |true or false |false           |Removes the homepage and redirects directly to login page or library (if you are already logged in).               |
+
