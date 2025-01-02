@@ -14,8 +14,10 @@
 |GOOGLE_CLIENT_ID |Text     |xxx.apps.googleusercontent.com |Change this to your own Google Client ID if you want to allow authentication with Google |
 |GOOGLE_CLIENT_SECRET |Text     |xxx       |Change this to your own Google Client Secret if you want to allow authentication with Google |
 |POSTGRES_USER |Text     |admin       |The user to authenticate against the database with |
-|POSTGRES_PASSWORD |Text     |password       |The password for the user to authenticate against the database with  |
+|POSTGRES_PASSWORD |Text     |password       |The password for the user to authenticate against the database.  |
 |POSTGRES_DB |Text     |booklogr       |The name of the database |
+|AUTH_DEFAULT_USER | Text (email address) | Commented out | Uncomment and type in an email adress if you want to create a specific user on startup. Example use case is the demo instance. |
+|AUTH_DEFAULT_PASSWORD | Text (email address) | Commented out | Password for the user set with AUTH_DEFAULT_USER |
 
 # Environment variables in docker-compose.yml
 The project comes with a preconfigured `docker-compose.yml` file to allow for quciker deployment both for production and development. There are some environment variables  inside the `docker-compose.yml` that does not exist in the `.env` file. These belong to the [Auth Server](https://github.com/Mozzo1000/auth-server) services.
@@ -40,6 +42,7 @@ The project comes with a preconfigured `docker-compose.yml` file to allow for qu
 |BL_AUTH_ENDPOINT     |URL        |http://localhost:5001      |URL to the `auth-api` service.              |
 |BL_GOOGLE_ID |Text           |XXX.apps.googleusercontent.com           |Change this to your own Google Client ID if you want to allow authentication with Google. Set this to the same as in the `.env` file in the root directory.               |
 |BL_DISABLE_HOMEPAGE |true or false |false           |Removes the homepage and redirects directly to login page or library (if you are already logged in).               |
+|BL_DEMO_MODE |true or false |false |Adds information to login screen and removes features such as Google Login, used for demo purposes. |
 
 If building the web from source, the .env file has different naming convention
 ## .env file for frontend
@@ -50,4 +53,5 @@ The frontend has it's own `.env` file located in the `web` directory. This is be
 |VITE_AUTH_API_URL     |URL        |http://localhost:5001      |URL to the `auth-api` service.              |
 |VITE_GOOGLE_CLIENT_ID |Text           |XXX.apps.googleusercontent.com           |Change this to your own Google Client ID if you want to allow authentication with Google. Set this to the same as in the `.env` file in the root directory.               |
 |VITE_DISABLE_HOMEPAGE |true or false |false           |Removes the homepage and redirects directly to login page or library (if you are already logged in).               |
+|VITE_DEMO_MODE |true or false |false |Adds information to login screen and removes features such as Google Login, used for demo purposes. |
 
