@@ -27,7 +27,7 @@ curl --output .env "https://raw.githubusercontent.com/Mozzo1000/booklogr/refs/he
 
 # Step 3
 
-Edit the `.env` file as needed. 
+Edit the `.env` file as needed along with the environment variables for the web service in the `docker-compose.yml` file. 
 See [ENV-variables.md](ENV-variables) for more information.
 
 # Step 4
