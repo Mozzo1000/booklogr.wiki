@@ -7,7 +7,7 @@
 |------------|-----------|-----------|---------------|
 |FLASK_APP   |Text       |api.app    |Sets the directory where the Flask entrypoint is located. This generally should not be changed. |
 |FLASK_DEBUG |0 or 1     |1          |Sets debug to true. **Remove this when deploying in production!**       |
-|DATABASE_URL|[SQLAlchemy Database URL](https://docs.sqlalchemy.org/en/20/core/engines.html)|postgresql://admin:password@localhost/booklogr |Used by the API server and points to where the database is hosted. This needs to correspond to `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` env variables. |
+|DATABASE_URL|[SQLAlchemy Database URL](https://docs.sqlalchemy.org/en/20/core/engines.html)|postgresql://admin:password@booklogr-db/booklogr |Used by the API server and points to where the database is hosted. This needs to correspond to `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` env variables. **Note**: when using docker it is important that the host part uses the same name as the database container. |
 |AUTH_SECRET_KEY   |Text       |this-really-needs-to-be-changed |The secret key for authentication server. Used by both the authentication and API servers. **Change this to something completely random when deploying to production**|
 |AUTH_ALLOW_REGISTRATION |True or False |True       |Allows non-authenticated users to sign up for an account. Set to `False` to not allow sign ups. |
 |AUTH_REQUIRE_VERIFICATION |True or False     |True       |When registration is allowed, also require the user to verify their email adress. Set to `False` to not require verification. |
