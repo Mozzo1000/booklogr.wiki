@@ -4,7 +4,7 @@
 # Versions
 There are older versions of this document, pick the one most suitable to you.
 - [1.1.0](https://github.com/Mozzo1000/booklogr/wiki/Install-with-Docker/35809312e13d7d0ae73c534158de88f33e266ac4)
-
+- [1.3.0](https://github.com/Mozzo1000/booklogr/wiki/Install-with-Docker/78cd910c442d57b0ab4d481d348fbd1cbcecaebf)
 
 # Prerequisites
 * Linux server (tested with Ubuntu 24.04)
@@ -61,25 +61,7 @@ server {
 ```
 Change *api.YOURDOMAIN* to the public domain you want the api service to be accessible from.
 
-## Step 2 - Create Nginx configuration file for auth service
-`sudo nano /etc/nginx/sites-available/auth.booklogr`
-
-Paste the following inside the file,
-```nginx
-server {
-    server_name auth.YOUR_DOMAIN;
-
-    location / {
-            proxy_pass http://127.0.0.1:5001;
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    }
-}
-```
-Change *auth.YOURDOMAIN* to the public domain you want the api service to be accessible from.
-
-## Step 3 - Create Nginx configuration file for web interface
+## Step 2 - Create Nginx configuration file for web interface
 Create Nginx configuration file for auth service
 `sudo nano /etc/nginx/sites-available/booklogr`
 
@@ -96,16 +78,15 @@ server {
     }
 }
 ```
-Change *YOURDOMAIN* to the public domain you want the api service to be accessible from.
+Change *YOURDOMAIN* to the public domain you want the web interface to be accessible from.
 
-## Step 5 - Enable configuration files
+## Step 3 - Enable configuration files
 ```bash
 sudo ln -s /etc/nginx/sites-available/api.booklogr /etc/nginx/sites-enabled/
-sudo ln -s /etc/nginx/sites-available/auth.booklogr /etc/nginx/sites-enabled/
 sudo ln -s /etc/nginx/sites-available/booklogr /etc/nginx/sites-enabled/
 ```
 
-## Step 6 - Restart Nginx service
+## Step 4 - Restart Nginx service
 `sudo systemctl restart nginx`
 
 🎉 You should now be able to go to **YOUR_DOMAIN** and have a working BookLogr service running! 🎉
