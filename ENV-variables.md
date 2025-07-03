@@ -39,7 +39,6 @@ The frontend has it's own `.env` file located in the `web` directory. This is be
 | Variable             | Options   | Default   | Description   |
 |----------------------|-----------|-----------|---------------|
 |VITE_API_ENDPOINT     |URL           |http://localhost:5000/  |URL to the booklogr API service.               |
-|VITE_AUTH_API_URL     |URL        |http://localhost:5001      |URL to the `auth-api` service.              |
 |VITE_GOOGLE_CLIENT_ID |Text           |XXX.apps.googleusercontent.com           |Change this to your own Google Client ID if you want to allow authentication with Google. Set this to the same as in the `.env` file in the root directory.               |
 |VITE_DISABLE_HOMEPAGE |true or false |false           |Removes the homepage and redirects directly to login page or library (if you are already logged in).               |
 |VITE_DEMO_MODE |true or false |false |Adds information to login screen and removes features such as Google Login, used for demo purposes. |
