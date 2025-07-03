@@ -2,6 +2,11 @@
 
 > ⚠️ The environment variables need to be changed in order to deploy `booklogr` to production.
 
+# Versions
+There are older versions of this document, pick the one most suitable to you.
+- [1.3.0](https://github.com/Mozzo1000/booklogr/wiki/ENV-variables/33645fe8bf1e072bf39d2c2f7558d777626caf2f)
+
+
 # .env file
 | Variable   | Options   | Default   | Description   |
 |------------|-----------|-----------|---------------|
@@ -20,26 +25,12 @@
 |AUTH_DEFAULT_PASSWORD | Text (email address) | Commented out | Password for the user set with AUTH_DEFAULT_USER |
 
 # Environment variables in docker-compose.yml
-The project comes with a preconfigured `docker-compose.yml` file to allow for quciker deployment both for production and development. There are some environment variables  inside the `docker-compose.yml` that does not exist in the `.env` file. These belong to the [Auth Server](https://github.com/Mozzo1000/auth-server) services.
-
-## Service: auth-db
-| Variable   | Options   | Default   | Description   |
-|------------|-----------|-----------|---------------|
-|POSTGRES_USER |Text     |admin       |The user to authenticate against the database with |
-|POSTGRES_PASSWORD |Text     |password       |The password for the user to authenticate against the database with  |
-|POSTGRES_DB |Text     |auth-server       |The name of the database |
-> ⚠️ These variables **SHOULD NOT** be the same as the once specified in the `.env` file. 
-
-## Service: auth-api
-| Variable   | Options   | Default   | Description   |
-|------------|-----------|-----------|---------------|
-|DATABASE_URL|[SQLAlchemy Database URL](https://docs.sqlalchemy.org/en/20/core/engines.html)|postgresql://admin:password@auth-db/auth-server |Used by the authentication server and points to where the database is hosted. This needs to correspond to `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` env variables used for the `auth-db` service. |
+The project comes with a preconfigured `docker-compose.yml` file to allow for quciker deployment both for production and development. There are some environment variables  inside the `docker-compose.yml` that does not exist in the `.env` file.
 
 ## Service: booklogr-web
 | Variable             | Options   | Default   | Description   |
 |----------------------|-----------|-----------|---------------|
 |BL_API_ENDPOINT     |URL           |http://localhost:5000/  |URL to the booklogr API service.               |
-|BL_AUTH_ENDPOINT     |URL        |http://localhost:5001      |URL to the `auth-api` service.              |
 |BL_GOOGLE_ID |Text           |XXX.apps.googleusercontent.com           |Change this to your own Google Client ID if you want to allow authentication with Google. Set this to the same as in the `.env` file in the root directory.               |
 |BL_DISABLE_HOMEPAGE |true or false |false           |Removes the homepage and redirects directly to login page or library (if you are already logged in).               |
 |BL_DEMO_MODE |true or false |false |Adds information to login screen and removes features such as Google Login, used for demo purposes. |
