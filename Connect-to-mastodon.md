@@ -16,5 +16,5 @@ By default, BookLogr will not share these events to Mastodon. You will first hav
 8. Click on the name of your application.
 9. Copy your access token and paste it into BookLogr.
 
-# Refernces
+# References
 - [Issue opened on 26th of July 2024 - ActivityPub support?](https://github.com/Mozzo1000/booklogr/issues/17)
