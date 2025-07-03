@@ -10,7 +10,7 @@ You will need to have the following installed on your computer:
 A few steps need to be taken before starting development on the front- and backend.
 
 ## Backend
-The backend consists of three parts, the API which is a Python Flask server, an accompanying database running PostgreSQL and an authentication service using [Auth Server](https://github.com/Mozzo1000/auth-server).
+The backend consists of two parts, the API which is a Python Flask serve and an accompanying database running PostgreSQL.
 
 ### Setup environment variables
 Copy `.env.example` file and name it `.env`in the root folder. You do not need to change anything unless you want to or run into problems. See [ENV variables](https://github.com/Mozzo1000/booklogr/wiki/ENV-variables) for more information.
@@ -33,7 +33,7 @@ If you aren't going to develop anything on the API side then you can instead run
 ### Database & authentication
 From the root folder run the following to retrieve the latest docker images and setup the PostgreSQL database and authentication server:
  ```
- docker compose up booklogr-db auth-db auth-api
+ docker compose up booklogr-db
  ```
 
 Once the services are up and running, run the following to add all necessary tables to the `booklogr` database:
