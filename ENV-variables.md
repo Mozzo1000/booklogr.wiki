@@ -10,22 +10,19 @@ There are older versions of this document, pick the one most suitable to you.
 # .env file
 | Variable   | Options   | Default   | Description   |
 |------------|-----------|-----------|---------------|
-|DATABASE_URL|[SQLAlchemy Database URL](https://docs.sqlalchemy.org/en/20/core/engines.html)|postgresql://admin:password@booklogr-db/booklogr |Used by the API server and points to where the database is hosted. This needs to correspond to `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` env variables. **Note**: when using docker it is important that the host part uses the same name as the database container. |
-|AUTH_SECRET_KEY   |Text       |this-really-needs-to-be-changed |The secret key for authentication server. Used by both the authentication and API servers. **Change this to something completely random when deploying to production**|
+|DATABASE_URL|[SQLAlchemy Database URL](https://docs.sqlalchemy.org/en/20/core/engines.html)|sqlite:///books.db |Used by the API server and points to where the database is hosted. Use either SQLite or PostgreSQL. For PostgreSQL use `postgresql://admin:password@booklogr-db/booklogr` and use the env variables `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` and set them accordingly. **Note**: for PostgreSQL, when using docker it is important that the host part uses the same name as the database container. |
+|AUTH_SECRET_KEY   |Text       |this-really-needs-to-be-changed |The secret key for authentication. **Change this to something completely random when deploying to production**|
 |AUTH_ALLOW_REGISTRATION |True or False |True       |Allows non-authenticated users to sign up for an account. Set to `False` to not allow sign ups. |
 |AUTH_REQUIRE_VERIFICATION |True or False     |False       |When registration is allowed, also require the user to verify their email adress. Set to `False` to not require verification. |
 |GOOGLE_CLIENT_ID |Text     |xxx.apps.googleusercontent.com |Change this to your own Google Client ID if you want to allow authentication with Google |
 |GOOGLE_CLIENT_SECRET |Text     |xxx       |Change this to your own Google Client Secret if you want to allow authentication with Google |
-|POSTGRES_USER |Text     |admin       |The user to authenticate against the database with |
-|POSTGRES_PASSWORD |Text     |password       |The password for the user to authenticate against the database.  |
-|POSTGRES_DB |Text     |booklogr       |The name of the database |
+|POSTGRES_USER |Text     |admin       |The user to authenticate against the database with if using PostgreSQL |
+|POSTGRES_PASSWORD |Text     |password       |The password for the user to authenticate against the database if using PostgreSQL.  |
+|POSTGRES_DB |Text     |booklogr       |The name of the database if using PostgreSQL.|
 |AUTH_DEFAULT_USER | Text (email address) | Commented out | Uncomment and type in an email adress if you want to create a specific user on startup. Example use case is the demo instance. |
 |AUTH_DEFAULT_PASSWORD | Text (email address) | Commented out | Password for the user set with AUTH_DEFAULT_USER |
 
-# Environment variables in docker-compose.yml
-The project comes with a preconfigured `docker-compose.yml` file to allow for quciker deployment both for production and development. There are some environment variables  inside the `docker-compose.yml` that does not exist in the `.env` file.
-
-## Service: booklogr-web
+# Service: booklogr-web
 | Variable             | Options   | Default   | Description   |
 |----------------------|-----------|-----------|---------------|
 |BL_API_ENDPOINT     |URL           |http://localhost:5000/  |URL to the booklogr API service.               |
