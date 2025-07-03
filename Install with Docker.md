@@ -5,30 +5,37 @@
 There are older versions of this document, pick the one most suitable to you.
 - [1.1.0](https://github.com/Mozzo1000/booklogr/wiki/Install-with-Docker/35809312e13d7d0ae73c534158de88f33e266ac4)
 - [1.3.0](https://github.com/Mozzo1000/booklogr/wiki/Install-with-Docker/78cd910c442d57b0ab4d481d348fbd1cbcecaebf)
+- [1.4.0](https://github.com/Mozzo1000/booklogr/wiki/Install-with-Docker/f6533fc88d4d14ee873e8ccb04b267f4f0ce1363)
 
 # Prerequisites
 * Linux server (tested with Ubuntu 24.04)
 * [Docker](https://www.docker.com)
 
 # Step 1
-Create a directory to store `docker-compose.yml` and `.env` files in and move to that directory.
+Create a directory to store `docker-compose.yml` file in and move to that directory.
 ```sh
 mkdir ./booklogr
 cd ./booklogr
 ```
 
 # Step 2
-
-Download `docker-compose.yml` and `.env.example` files from the [repository](https://github.com/Mozzo1000/booklogr)
+## Use SQLite as database (recommended)
+Download `docker-compose.yml` file from the [repository](https://github.com/Mozzo1000/booklogr)
 ```sh
 curl --output docker-compose.yml "https://raw.githubusercontent.com/Mozzo1000/booklogr/refs/heads/main/docker-compose.yml"
+```
+
+## Use PostgreSQL as database
+Download `docker-compose.yml` and `.env` files from the [repository](https://github.com/Mozzo1000/booklogr)
+```sh
+curl --output docker-compose.yml "https://raw.githubusercontent.com/Mozzo1000/booklogr/refs/heads/main/docker-compose.postgres.yml"
 curl --output .env "https://raw.githubusercontent.com/Mozzo1000/booklogr/refs/heads/main/.env.example"
 ```
 
 # Step 3
-
-Edit the `.env` file as needed along with the environment variables for the web service in the `docker-compose.yml` file. 
+Set the environment variables as needed inside the `docker-compose.yml` file or edit the `.env` file (if using PostgreSQL).
 See [ENV-variables.md](ENV-variables) for more information.
+The provided `docker-compose.yml` files have the minimum required environment variables set and should work out of the box.
 
 # Step 4
 Start all containers
